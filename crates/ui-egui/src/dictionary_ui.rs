@@ -4,6 +4,9 @@
 
 use std::sync::{Arc, Mutex};
 
+use craft::behavior::IconId;
+use craft::ui::buttons::IconButton;
+use craft::ui::contract::{Props as _, Show as _};
 use egui::{Rect, pos2};
 
 use crate::dictionary::{self, Definition};
@@ -60,7 +63,7 @@ pub(crate) fn show(ui: &mut egui::Ui, viewport: Rect, lookup: &mut Lookup) -> Ca
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new(&lookup.word).strong().size(16.0));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if crate::icons::button(ui, "x", 22.0, false, tl!("Close")).clicked() {
+                    if IconButton::new(IconId::new("close")).label(tl!("Close")).show(ui).clicked() {
                         close = true;
                     }
                 });

@@ -347,7 +347,7 @@ impl Glossary {
     /// `%LOCALAPPDATA%\PdfCraft\Glossario.json` (Windows) or the platform's equivalent.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn default_path() -> Option<PathBuf> {
-        if let Some(dir) = crate::portable::data_dir() {
+        if let Some(dir) = crate::settings::portable_dir() {
             return Some(dir.join("Glossario.json"));
         }
         let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
